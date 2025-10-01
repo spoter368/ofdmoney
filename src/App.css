@@ -1,0 +1,205 @@
+/*
+ * @file Main stylesheet for the OFDMoney application.
+ */
+
+/* ========================================================================= */
+/* ROOT & THEME VARIABLES                                                    */
+/* ========================================================================= */
+
+:root {
+  --primary-blue: #0d6efd;
+  --timeline-spine-color: #ccc;
+  --timeline-dot-color: #888;
+}
+
+/* ========================================================================= */
+/* APP LAYOUT                                                                */
+/* ========================================================================= */
+
+.app-container {
+  max-width: 1600px;
+  margin: 0 auto;
+  display: flex;
+  height: 100vh;
+  padding: 1rem;
+  gap: 1rem;
+}
+
+.palette-col {
+  flex: 0 0 200px;
+  display: flex;
+  flex-direction: column;
+}
+
+.timeline-col {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.output-col {
+  flex: 0 0 250px;
+}
+
+/* ========================================================================= */
+/* COMPONENT & BUTTON STYLING                                                */
+/* ========================================================================= */
+
+.btn-primary, .accordion-button:not(.collapsed) {
+  background-color: var(--primary-blue);
+  border-color: var(--primary-blue);
+}
+
+.btn-outline-primary {
+  color: var(--primary-blue);
+  border-color: var(--primary-blue);
+}
+
+.btn-outline-primary:hover {
+  background-color: var(--primary-blue);
+  border-color: var(--primary-blue);
+}
+
+.accordion-button:focus {
+  box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+.accordion-header button {
+  cursor: move !important; /* Make it clear this is a drag handle */
+}
+
+/* ========================================================================= */
+/* TIMELINE & DRAG/DROP STYLES                                               */
+/* ========================================================================= */
+
+.timeline-grid {
+  position: relative;
+  min-height: 100%;
+}
+
+.timeline-blocks-container {
+  width: calc(50% - 2rem);
+  /* Add a generous bottom padding to ensure there's always a droppable area at the end of the timeline */
+  padding-bottom: 10rem;
+}
+
+.drop-zone-placeholder {
+  border: 2px dashed var(--timeline-spine-color);
+  border-radius: 8px;
+  padding: 4rem;
+  text-align: center;
+  color: #6c757d;
+  margin-right: calc(50% + 2rem);
+}
+
+.insertion-line {
+  height: 2px;
+  background-color: var(--primary-blue);
+  width: 100%;
+  position: absolute;
+  left: 0;
+  z-index: 10;
+}
+
+.insertion-line.top {
+  top: -4px;
+}
+
+.insertion-line.bottom {
+  bottom: -4px;
+}
+
+/* ========================================================================= */
+/* TIMELINE SPINE & METRICS                                                  */
+/* ========================================================================= */
+
+.link-metrics-container {
+  position: absolute;
+  top: 0;
+  left: calc(50% + 2rem);
+  width: calc(50% - 2rem);
+  pointer-events: none;
+}
+
+.link-metric-item {
+  position: absolute;
+  width: auto;
+  font-size: 0.8rem;
+  color: #6c757d;
+  background-color: #fff;
+  border: 1px solid #dee2e6;
+  border-radius: .25rem;
+  padding: .5rem .75rem;
+  transform: translateY(-50%);
+}
+
+.link-metric-item p {
+  margin-bottom: 0.1rem;
+}
+
+/* Speech bubble arrow */
+.link-metric-item::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  margin-top: -5px;
+  border-width: 5px;
+  border-style: solid;
+  border-color: transparent #dee2e6 transparent transparent;
+}
+
+.link-metric-item::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  margin-top: -4px;
+  border-width: 4px;
+  border-style: solid;
+  border-color: transparent #fff transparent transparent;
+}
+
+.vertical-spine {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 100%;
+  width: 2px;
+  background-color: var(--timeline-spine-color);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.spine-icon {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 32px;
+  height: 32px;
+  background-color: white;
+  border-radius: 50%;
+  border: 2px solid var(--timeline-spine-color);
+  pointer-events: auto;
+}
+
+.link-stats-dots {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 100%;
+  width: 100%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.link-dot {
+  cursor: pointer;
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 16px;
+  height: 16px;
+  background-color: var(--timeline-dot-color);
+  border-radius: 50%;
+  pointer-events: auto;
+}
