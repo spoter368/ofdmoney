@@ -146,20 +146,20 @@ const BlockEditor: React.FC<BlockEditorProps> = ({ block }) => {
               </Form.Select>
             </Form.Group>
 
-            <ConfigInput 
-              label={isTwoFreq ? "Lower Cutoff Frequency (Hz)" : "Cutoff Frequency (Hz)"} 
-              type="text" 
-              value={config.cutoffFrequency1} 
-              propertyName="cutoffFrequency1" 
-              onUpdate={handleConfigUpdate} 
+            <ConfigInput
+              label={isTwoFreq ? "Lower Cutoff Frequency (Hz)" : "Cutoff Frequency (Hz)"}
+              type="text"
+              value={config.cutoffFrequency1}
+              propertyName="cutoffFrequency1"
+              onUpdate={handleConfigUpdate}
             />
             {isTwoFreq && (
-              <ConfigInput 
-                label="Upper Cutoff Frequency (Hz)" 
-                type="text" 
-                value={config.cutoffFrequency2 ?? 0} 
-                propertyName="cutoffFrequency2" 
-                onUpdate={handleConfigUpdate} 
+              <ConfigInput
+                label="Upper Cutoff Frequency (Hz)"
+                type="text"
+                value={config.cutoffFrequency2 ?? 0}
+                propertyName="cutoffFrequency2"
+                onUpdate={handleConfigUpdate}
               />
             )}
             <ConfigInput label="Order" type="number" value={config.order} propertyName="order" onUpdate={handleConfigUpdate} step="1" />
